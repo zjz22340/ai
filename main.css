@@ -1,0 +1,770 @@
+/* 基础样式和变量 */
+:root {
+    /* 主色调 */
+    --primary-100: #E6F6F5;
+    --primary-500: #00A99D;
+    --primary-700: #00847B;
+    
+    /* 中性色 */
+    --neutral-900: #111827;
+    --neutral-800: #1F2937;
+    --neutral-400: #9CA3AF;
+    --neutral-100: #F3F4F6;
+    
+    /* 语义色 */
+    --success-500: #10B981;
+    --warning-500: #F59E0B;
+    --error-500: #EF4444;
+    
+    /* 麻将牌色 */
+    --tile-base: #FEFDF9;
+    --tile-character: #D93737;
+    --tile-bamboo: #00847B;
+    --tile-dots: #1E40AF;
+    --tile-dragon-green: #059669;
+    --tile-dragon-red: #DC2626;
+    --tile-dragon-white: #E5E7EB;
+    --tile-honor: #1F2937;
+    
+    /* 字体 */
+    --font-primary: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-tile: 'KaiTi', 'STKaiti', 'KaiTi_GB2312', serif;
+    
+    /* 间距 */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+    
+    /* 圆角和阴影 */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 12px 2px var(--primary-500);
+}
+
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--neutral-900);
+    color: var(--neutral-100);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 游戏容器 */
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 游戏标题区域 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) 0;
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--neutral-800);
+}
+
+.game-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--neutral-100);
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.wind-info {
+    font-size: 18px;
+    color: var(--primary-500);
+    font-weight: 500;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+}
+
+.btn-primary {
+    background: var(--primary-500);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-700);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--neutral-800);
+    color: var(--neutral-100);
+    border: 1px solid var(--neutral-400);
+}
+
+.btn-secondary:hover {
+    background: var(--neutral-700);
+}
+
+.btn-success {
+    background: var(--success-500);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--warning-500);
+    color: white;
+}
+
+.btn-error {
+    background: var(--error-500);
+    color: white;
+}
+
+/* 游戏桌面 */
+.game-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--neutral-800);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+
+/* AI玩家区域 */
+.ai-players {
+    display: grid;
+    grid-template-areas: 
+        "north north north"
+        "west center east"
+        "south south south";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr 2fr 1fr;
+    gap: var(--space-lg);
+    height: 100%;
+    position: relative;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--neutral-900);
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.player-info.active {
+    border-color: var(--primary-500);
+    box-shadow: var(--shadow-glow);
+}
+
+.player-info.right {
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-info.human {
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.player-info[style*="grid-area: north"] {
+    grid-area: north;
+    justify-content: center;
+}
+
+.player-info[style*="grid-area: east"] {
+    grid-area: east;
+}
+
+.player-info[style*="grid-area: south"] {
+    grid-area: south;
+    justify-content: center;
+}
+
+.player-avatar {
+    position: relative;
+}
+
+.avatar-ring {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary-500), var(--primary-700));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.avatar-bg {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--neutral-800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-500);
+}
+
+.player-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.player-details.bottom {
+    align-items: center;
+    flex-direction: row;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.player-score {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-500);
+}
+
+.player-wind {
+    font-size: 24px;
+    color: var(--primary-500);
+    font-weight: 700;
+}
+
+/* 手牌样式 */
+.player-hand {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.player-hand.vertical {
+    flex-direction: column;
+}
+
+.tiles-back {
+    width: 32px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--primary-700);
+    position: relative;
+    overflow: hidden;
+}
+
+.tiles-back::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 32px;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.1) 2px,
+        rgba(255, 255, 255, 0.1) 4px
+    );
+    border-radius: var(--radius-xs);
+}
+
+/* 麻将牌样式 */
+.mahjong-tile {
+    width: 48px;
+    height: 64px;
+    background: var(--tile-base);
+    border-radius: var(--radius-sm);
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-tile);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+}
+
+.mahjong-tile:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 4px 10px rgba(0, 169, 157, 0.5);
+}
+
+.mahjong-tile.selected {
+    border-color: var(--primary-500);
+    transform: translateY(-4px);
+}
+
+.mahjong-tile.character {
+    color: var(--tile-character);
+}
+
+.mahjong-tile.bamboo {
+    color: var(--tile-bamboo);
+}
+
+.mahjong-tile.dots {
+    color: var(--tile-dots);
+}
+
+.mahjong-tile.dragon {
+    font-size: 20px;
+}
+
+.mahjong-tile.honor {
+    color: var(--tile-honor);
+}
+
+.mahjong-tile.discarded {
+    animation: discardTile 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes discardTile {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* 中央游戏区域 */
+.center-table {
+    grid-area: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    background: radial-gradient(circle at center, var(--neutral-700), var(--neutral-800));
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+}
+
+.dice-container {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.dice {
+    width: 48px;
+    height: 48px;
+    background: var(--neutral-900);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 2px solid var(--primary-500);
+}
+
+.center-wind {
+    font-size: 48px;
+    color: var(--primary-500);
+    font-weight: 700;
+    font-family: var(--font-tile);
+}
+
+/* 弃牌区域 */
+.discard-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 300px;
+    pointer-events: none;
+}
+
+.discard-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+}
+
+.discarded-tile {
+    width: 40px;
+    height: 54px;
+    background: var(--tile-base);
+    border-radius: var(--radius-sm);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-tile);
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.discarded-tile.recent {
+    animation: recentDiscard 2s ease-out;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 8px var(--primary-500);
+}
+
+@keyframes recentDiscard {
+    0% { transform: scale(1.1); box-shadow: 0 0 12px var(--primary-500); }
+    100% { transform: scale(1); box-shadow: 0 0 8px var(--primary-500); }
+}
+
+.discarded-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏状态 */
+.game-status {
+    position: absolute;
+    top: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--primary-500);
+}
+
+.status-text {
+    font-size: 16px;
+    color: var(--neutral-100);
+    text-align: center;
+}
+
+/* 人类玩家控制 */
+.human-player {
+    grid-area: south;
+}
+
+.player-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    justify-content: center;
+}
+
+/* 模态框 */
+.action-modal,
+.result-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+    background: var(--neutral-800);
+    padding: var(--space-xl);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--neutral-400);
+    box-shadow: var(--shadow-md);
+    max-width: 400px;
+    width: 90%;
+    animation: modalSlideIn 0.2s ease-out;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--space-lg);
+    color: var(--neutral-100);
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.modal-buttons .btn {
+    width: 100%;
+    height: 48px;
+    font-size: 16px;
+}
+
+.modal-skip {
+    width: 100%;
+    height: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.modal-skip:hover {
+    opacity: 1;
+}
+
+.result-details {
+    margin-bottom: var(--space-xl);
+}
+
+.result-player {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--neutral-400);
+}
+
+.result-player:last-child {
+    border-bottom: none;
+}
+
+.result-winner {
+    color: var(--success-500);
+    font-weight: 700;
+}
+
+/* 音效控制 */
+.sound-controls {
+    position: fixed;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    z-index: 100;
+}
+
+.sound-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--neutral-800);
+    border: 2px solid var(--neutral-400);
+    color: var(--neutral-100);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sound-btn:hover {
+    background: var(--primary-500);
+    border-color: var(--primary-700);
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalSlideIn {
+    from { 
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to { 
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes tileSlideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.tile-animate {
+    animation: tileSlideIn 0.3s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .game-container {
+        padding: var(--space-sm);
+    }
+    
+    .game-title {
+        font-size: 24px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+    }
+    
+    .game-table {
+        padding: var(--space-md);
+    }
+    
+    .ai-players {
+        grid-template-areas: 
+            "north"
+            "east"
+            "center"
+            "west"
+            "south";
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto auto;
+        gap: var(--space-md);
+    }
+    
+    .player-info {
+        flex-direction: row;
+        justify-content: center;
+        padding: var(--space-sm);
+    }
+    
+    .player-info.right {
+        flex-direction: row;
+    }
+    
+    .center-table {
+        padding: var(--space-md);
+    }
+    
+    .discard-area {
+        width: 320px;
+        height: 200px;
+    }
+    
+    .mahjong-tile {
+        width: 32px;
+        height: 44px;
+        font-size: 16px;
+    }
+    
+    .tiles-back {
+        width: 24px;
+        height: 32px;
+    }
+    
+    .discarded-tile {
+        width: 28px;
+        height: 38px;
+        font-size: 12px;
+    }
+    
+    .modal-content {
+        margin: var(--space-md);
+        padding: var(--space-lg);
+    }
+    
+    .btn {
+        min-width: 100px;
+        padding: var(--space-sm) var(--space-md);
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 20px;
+    }
+    
+    .mahjong-tile {
+        width: 28px;
+        height: 38px;
+        font-size: 14px;
+    }
+    
+    .tiles-back {
+        width: 20px;
+        height: 28px;
+    }
+    
+    .discard-area {
+        width: 280px;
+        height: 180px;
+    }
+    
+    .discarded-tile {
+        width: 24px;
+        height: 32px;
+        font-size: 10px;
+    }
+    
+    .dice {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    
+    .center-wind {
+        font-size: 32px;
+    }
+}
+
+/* 深色模式优化 */
+@media (prefers-color-scheme: dark) {
+    .mahjong-tile {
+        background: linear-gradient(135deg, #FEFDF9, #F8F9FA);
+        border-color: #D1D5DB;
+    }
+    
+    .discarded-tile {
+        background: linear-gradient(135deg, #FEFDF9, #F8F9FA);
+        border-color: #D1D5DB;
+    }
+}

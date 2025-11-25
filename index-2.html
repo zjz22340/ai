@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线麻将 - 人机对战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=KaiTi&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <header class="game-header">
+            <h1 class="game-title">在线麻将 - 人机对战</h1>
+            <div class="game-info">
+                <span class="wind-info">东<span id="wind-number">1</span>局</span>
+                <button id="restart-btn" class="btn btn-secondary">重新开始</button>
+            </div>
+        </header>
+
+        <!-- 游戏主区域 -->
+        <main class="game-table">
+            <!-- AI玩家信息区域 -->
+            <div class="ai-players">
+                <!-- AI玩家1 (北) -->
+                <div class="player-info" id="player-north">
+                    <div class="player-avatar">
+                        <div class="avatar-ring">
+                            <div class="avatar-bg">北</div>
+                        </div>
+                    </div>
+                    <div class="player-details">
+                        <div class="player-name" id="player-north-name">AI - 小明</div>
+                        <div class="player-score" id="player-north-score">25000</div>
+                    </div>
+                    <div class="player-hand">
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                    </div>
+                </div>
+
+                <!-- AI玩家2 (东) -->
+                <div class="player-info right" id="player-east">
+                    <div class="player-avatar">
+                        <div class="avatar-ring">
+                            <div class="avatar-bg">东</div>
+                        </div>
+                    </div>
+                    <div class="player-details">
+                        <div class="player-name" id="player-east-name">AI - 小红</div>
+                        <div class="player-score" id="player-east-score">25000</div>
+                    </div>
+                    <div class="player-hand vertical">
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                    </div>
+                </div>
+
+                <!-- AI玩家3 (南) -->
+                <div class="player-info" id="player-south">
+                    <div class="player-avatar">
+                        <div class="avatar-ring">
+                            <div class="avatar-bg">南</div>
+                        </div>
+                    </div>
+                    <div class="player-details">
+                        <div class="player-name" id="player-south-name">AI - 小刚</div>
+                        <div class="player-score" id="player-south-score">25000</div>
+                    </div>
+                    <div class="player-hand">
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                        <div class="tiles-back"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中央游戏区域 -->
+            <div class="center-table">
+                <!-- 弃牌堆 -->
+                <div class="discard-area" id="discard-area">
+                    <div class="discard-grid" id="discard-grid">
+                        <!-- 弃牌将在这里动态生成 -->
+                    </div>
+                </div>
+
+                <!--  действия кнопки (если нужны) -->
+                <div class="table-center">
+                    <div class="dice-container">
+                        <div class="dice" id="dice-1">⚀</div>
+                        <div class="dice" id="dice-2">⚁</div>
+                    </div>
+                    <div class="center-wind">中</div>
+                </div>
+
+                <!-- 游戏状态 -->
+                <div class="game-status" id="game-status">
+                    <div class="status-text">准备开始游戏...</div>
+                </div>
+            </div>
+
+            <!-- 人类玩家区域 -->
+            <div class="human-player" id="human-player">
+                <div class="player-info human">
+                    <div class="player-hand" id="human-hand">
+                        <!-- 玩家手牌将在这里动态生成 -->
+                    </div>
+                    <div class="player-actions" id="player-actions">
+                        <button class="btn btn-primary" id="draw-btn">摸牌</button>
+                    </div>
+                </div>
+                
+                <div class="player-details bottom">
+                    <div class="player-name" id="human-player-name">你</div>
+                    <div class="player-score" id="human-player-score">25000</div>
+                    <div class="player-wind">西</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 动作模态框 -->
+        <div class="action-modal hidden" id="action-modal">
+            <div class="modal-content">
+                <h3 class="modal-title">请选择动作</h3>
+                <div class="modal-buttons" id="modal-buttons">
+                    <!-- 动作按钮将在这里动态生成 -->
+                </div>
+                <button class="btn btn-secondary modal-skip" id="modal-skip">跳过</button>
+            </div>
+        </div>
+
+        <!-- 游戏结果模态框 -->
+        <div class="result-modal hidden" id="result-modal">
+            <div class="modal-content">
+                <h3 class="modal-title" id="result-title">游戏结果</h3>
+                <div class="result-details" id="result-details">
+                    <!-- 结果详情将在这里动态生成 -->
+                </div>
+                <button class="btn btn-primary" id="play-again-btn">再玩一局</button>
+            </div>
+        </div>
+
+        <!-- 音效控制 -->
+        <div class="sound-controls">
+            <button class="sound-btn" id="sound-toggle">🔊</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/mahjong-data.js"></script>
+    <script src="js/game-logic.js"></script>
+    <script src="js/ai-player.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
